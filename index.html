@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facial Expression Detection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Emotion Detection Game</h1>
+        <p class="subtitle">Can you make all 7 emotions be detected?</p>
+
+        <div class="video-container">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="status-message" id="statusMessage">Click "Start Game" to begin</div>
+
+        <div class="main-content">
+            <div class="game-board">
+                <div class="progress-header">
+                    <div class="progress-text">Progress: <span id="progressCount">0/6</span></div>
+                    <div class="timer-display">
+                        <div class="timer-icon">⏱️</div>
+                        <div class="timer-text" id="timerText">0:00</div>
+                    </div>
+                </div>
+                <div class="emotions-grid" id="emotionsGrid">
+                    <div class="emotion-item" data-emotion="happy">
+                        <div class="emotion-icon">😊</div>
+                        <div class="emotion-name">Happy</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="emotion-item" data-emotion="sad">
+                        <div class="emotion-icon">😢</div>
+                        <div class="emotion-name">Sad</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="emotion-item" data-emotion="angry">
+                        <div class="emotion-icon">😠</div>
+                        <div class="emotion-name">Angry</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="emotion-item" data-emotion="disgusted">
+                        <div class="emotion-icon">🤢</div>
+                        <div class="emotion-name">Disgusted</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="emotion-item" data-emotion="surprised">
+                        <div class="emotion-icon">😲</div>
+                        <div class="emotion-name">Surprised</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="emotion-item" data-emotion="neutral">
+                        <div class="emotion-icon">😐</div>
+                        <div class="emotion-name">Neutral</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="emotion-display">
+                <div class="emotion-label">Current:</div>
+                <div class="emotion-value" id="emotionValue">-</div>
+                <div class="confidence" id="confidence"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="startButton" class="btn btn-primary">Start Game</button>
+            <button id="stopButton" class="btn btn-secondary" disabled>Stop Game</button>
+            <button id="resetButton" class="btn btn-reset" disabled>Reset Game</button>
+        </div>
+
+        <div class="win-message" id="winMessage">
+            <div class="win-content">
+                <div class="win-emoji">🎉</div>
+                <div class="win-text">You Win!</div>
+                <div class="win-subtext">All emotions detected!</div>
+                <div class="win-time">Your time: <span id="winTimeDisplay">0:00</span></div>
+                <div class="win-best-time" id="winBestTime"></div>
+                <button id="tryAgainButton" class="btn btn-try-again">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load face-api.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

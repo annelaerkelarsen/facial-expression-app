@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detection Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="app-header">
+            <h1>Emotion Detection Game</h1>
+            <p class="subtitle">Can you make all 7 emotions be detected?</p>
+        </header>
+
+        <main class="app-main">
+            <div class="status-message" id="statusMessage" role="status" aria-live="polite">
+                Click "Start Game" to begin
+            </div>
+
+            <div class="video-container">
+                <video id="video" autoplay muted playsinline aria-label="Webcam feed"></video>
+                <canvas id="overlay" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="content-grid">
+                <section class="game-board" aria-label="Game progress">
+                    <div class="progress-header">
+                        <div class="progress-text">Progress: <span id="progressCount">0/6</span></div>
+                        <div class="timer-display" aria-label="Elapsed time">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <span id="timerText">0:00</span>
+                        </div>
+                    </div>
+                    <div class="emotions-grid" id="emotionsGrid">
+                        <div class="emotion-item" data-emotion="happy">
+                            <div class="emotion-icon" aria-hidden="true">😊</div>
+                            <div class="emotion-name">Happy</div>
+                            <div class="checkmark" aria-hidden="true">✓</div>
+                        </div>
+                        <div class="emotion-item" data-emotion="sad">
+                            <div class="emotion-icon" aria-hidden="true">😢</div>
+                            <div class="emotion-name">Sad</div>
+                            <div class="checkmark" aria-hidden="true">✓</div>
+                        </div>
+                        <div class="emotion-item" data-emotion="angry">
+                            <div class="emotion-icon" aria-hidden="true">😠</div>
+                            <div class="emotion-name">Angry</div>
+                            <div class="checkmark" aria-hidden="true">✓</div>
+                        </div>
+                        <div class="emotion-item" data-emotion="disgusted">
+                            <div class="emotion-icon" aria-hidden="true">🤢</div>
+                            <div class="emotion-name">Disgusted</div>
+                            <div class="checkmark" aria-hidden="true">✓</div>
+                        </div>
+                        <div class="emotion-item" data-emotion="surprised">
+                            <div class="emotion-icon" aria-hidden="true">😲</div>
+                            <div class="emotion-name">Surprised</div>
+                            <div class="checkmark" aria-hidden="true">✓</div>
+                        </div>
+                        <div class="emotion-item" data-emotion="neutral">
+                            <div class="emotion-icon" aria-hidden="true">😐</div>
+                            <div class="emotion-name">Neutral</div>
+                            <div class="checkmark" aria-hidden="true">✓</div>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="emotion-display" aria-label="Current detected emotion">
+                    <div class="emotion-label">Current emotion</div>
+                    <div class="emotion-value" id="emotionValue" aria-live="polite">-</div>
+                    <div class="confidence" id="confidence"></div>
+                </aside>
+            </div>
+
+            <div class="controls">
+                <button id="startButton" class="btn btn-primary" disabled>Start Game</button>
+                <button id="stopButton" class="btn btn-secondary" disabled>Stop Game</button>
+                <button id="resetButton" class="btn btn-tertiary" disabled>Reset Game</button>
+            </div>
+        </main>
+
+        <div class="win-overlay" id="winMessage" role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-hidden="true">
+            <div class="win-card">
+                <div class="win-emoji" aria-hidden="true">🎉</div>
+                <h2 class="win-title" id="winTitle">You Win!</h2>
+                <p class="win-subtext">All emotions detected!</p>
+                <div class="win-time">Your time: <strong id="winTimeDisplay">0:00</strong></div>
+                <div class="win-best-time" id="winBestTime"></div>
+                <button id="tryAgainButton" class="btn btn-primary btn-lg">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
